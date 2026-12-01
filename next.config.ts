@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   devIndicators: false,
   allowedDevOrigins: ["192.168.0.108"],
+  experimental: {
+    agentUpgrade: "security",
+  },
   images: {
     qualities: [60, 80, 85],
     localPatterns: [
