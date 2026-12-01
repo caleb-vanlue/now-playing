@@ -149,6 +149,7 @@ Copy `.env.example` to `.env`. At least one of Plex or Jellyfin must be connecte
 | `NEXT_PUBLIC_FETCH_TIMEOUT` | Upstream API request timeout in ms                   | Optional (8000)   |
 | `USERNAME_MAP`              | Display-name overrides, e.g. `alice:Alice,bob99:Bob` | Optional          |
 | `STATUS_KEY`                | Enables the private `/status` page (see below)       | Optional          |
+| `EMBED_ORIGINS`             | Sites allowed to embed the live card (see below)      | Optional          |
 | `DATA_DIR`                  | Where the Plex connection is saved                    | Optional (`./data`) |
 | `RESET_OWNER`               | `true` clears the owner and Plex connection at boot   | Recovery only     |
 
@@ -191,6 +192,12 @@ After you enter the key, a signed cookie keeps you signed in for 30 days. Changi
 
 Stats are kept in memory and reset when the server restarts. Location comes from Cloudflare: country works out of the box, and city and region need **Rules → Managed Transforms → Add visitor location headers** turned on in the Cloudflare dashboard. Visitors on your LAN, localhost, or a CGNAT range like Tailscale don't go through Cloudflare, so they show as **Local network**.
 
+### Embedding a Live Card on Another Site
+
+Set `EMBED_ORIGINS` to the sites allowed to show a small live card, e.g. `https://example.com,https://www.example.com`. They can then open `/api/embed/stream` with `EventSource`. Without it, the route returns 404.
+
+Each message is `{ sessions, recent }`: what's playing (kind, title, subtitle, state, progress, source and a thumbnail path), and, when nothing is, the last three things played. It never includes usernames, avatars, devices or stream details. Thumbnail paths are relative, so prefix them with this instance's origin. Embeds share the session hub with the dashboard, so they add no load on your media servers, and they show as **Embed** on `/status`.
+
 ### Setting Up Spotify Integration
 
 > **Note:** As of Feb 2026 this feature requires a Spotify Premium account.
@@ -203,6 +210,7 @@ Stats are kept in memory and reset when the server restarts. Location comes from
 | Endpoint                  | Description                                                            |
 | ------------------------- | ---------------------------------------------------------------------- |
 | `/api/sessions/stream`    | Live active sessions from all servers (Server-Sent Events)             |
+| `/api/embed/stream`       | Media-only live feed for embedding (requires `EMBED_ORIGINS`)          |
 | `/api/plex/sessions`      | Active Plex sessions (polling fallback)                                |
 | `/api/plex/history`       | Plex viewing history                                                   |
 | `/api/plex/thumbnail`     | Proxied Plex media thumbnails                                          |

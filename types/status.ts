@@ -23,6 +23,8 @@ export interface ViewerStatus extends ClientInfo {
   id: string;
   // "stream" holds an SSE connection; "polling" fell back to REST
   mode: "stream" | "polling";
+  // "embed": the media-only card on another site (/api/embed/stream)
+  via: "dashboard" | "embed";
   connectedAt: number;
   lastSeen: number;
 }

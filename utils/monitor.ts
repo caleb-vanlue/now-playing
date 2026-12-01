@@ -43,10 +43,10 @@ class Monitor {
   private visitLog: VisitLogEntry[] = [];
 
   /** Registers an SSE connection; call the returned function when it closes. */
-  trackStream(client: ClientInfo): () => void {
+  trackStream(client: ClientInfo, via: ViewerStatus["via"] = "dashboard"): () => void {
     const now = Date.now();
     const id = randomUUID();
-    this.streams.set(id, { ...client, id, mode: "stream", connectedAt: now, lastSeen: now });
+    this.streams.set(id, { ...client, id, mode: "stream", via, connectedAt: now, lastSeen: now });
     // It may have been polling until the stream came back
     this.pollers.delete(clientKey(client));
     this.noteVisit(client, now);
@@ -64,7 +64,7 @@ class Monitor {
       existing.lastSeen = now;
       return;
     }
-    this.pollers.set(key, { ...client, id: key, mode: "polling", connectedAt: now, lastSeen: now });
+    this.pollers.set(key, { ...client, id: key, mode: "polling", via: "dashboard", connectedAt: now, lastSeen: now });
     this.noteVisit(client, now);
   }
 
