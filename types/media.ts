@@ -192,3 +192,38 @@ export interface RelatedItem {
   type: "movie" | "show" | "episode";
   source: "plex" | "jellyfin";
 }
+
+// ── Embed ─────────────────────────────────────────────────────────────────────
+// Public, media-only shapes for /api/embed/stream: never users or devices
+
+export type EmbedKind = "track" | "movie" | "episode";
+
+export interface EmbedSession {
+  id: string;
+  source: BaseMedia["source"];
+  kind: EmbedKind;
+  title: string;
+  subtitle: string;
+  state: "playing" | "paused";
+  // Current as of sending; the embed interpolates forward while playing
+  viewOffset?: number;
+  duration?: number;
+  // Path on this instance (e.g. /api/plex/thumbnail?...); the embedding site prefixes the origin
+  thumb?: string;
+}
+
+export interface EmbedRecent {
+  id: string;
+  source: BaseMedia["source"];
+  kind: EmbedKind;
+  title: string;
+  subtitle: string;
+  thumb?: string;
+  viewedAt: number; // unix seconds
+}
+
+export interface EmbedStreamMessage {
+  sessions: EmbedSession[];
+  // Filled only when nothing is playing
+  recent: EmbedRecent[];
+}

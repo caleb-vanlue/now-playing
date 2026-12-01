@@ -142,7 +142,7 @@ function ViewerRow({ viewer, now }: { viewer: ViewerStatus; now: number }) {
       </div>
       <div className="shrink-0 text-right text-xs">
         <div className={viewer.mode === "stream" ? "text-emerald-400" : "text-amber-400"}>
-          {viewer.mode === "stream" ? "Live" : "Polling"}
+          {viewer.via === "embed" ? "Embed" : viewer.mode === "stream" ? "Live" : "Polling"}
         </div>
         <div className="tabular-nums text-gray-400">{formatDuration(now - viewer.connectedAt)}</div>
       </div>
