@@ -199,7 +199,7 @@ function BaseMediaCardComponent<T extends BaseMedia>({
   return (
     <div
       ref={cardRef}
-      className="bg-[var(--card-background)] rounded-lg overflow-hidden shadow-md relative card-transition flex flex-col"
+      className="bg-[var(--card-background)] rounded-lg overflow-hidden shadow-md relative isolate card-transition flex flex-col"
     >
       <div
         className="cursor-pointer flex flex-col flex-1"
